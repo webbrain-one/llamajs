@@ -1,3 +1,8 @@
+const encode = require("./encode");
+const decode = require("./decode");
+const forward = require("./forward");
+const sample = require("./sample");
+
 async function chat(transformer, tokenizer, sampler, userPrompt, sysPrompt, steps) {
 
   let bufferSize = 1024;
@@ -7,6 +12,7 @@ async function chat(transformer, tokenizer, sampler, userPrompt, sysPrompt, step
   let renderedPrompt = '';
   let promptTokens = [];
 
+  let userIdx = 0;
   let token, next, pos = 0;
   let userTurn = true;
 
@@ -27,7 +33,7 @@ async function chat(transformer, tokenizer, sampler, userPrompt, sysPrompt, step
 
       // encode prompt  
       encode(tokenizer, renderedPrompt, 1, 0, promptTokens);
-      let userIdx = 0;
+      userIdx = 0;
       userTurn = false;
 
       console.log('\nAssistant: ');
